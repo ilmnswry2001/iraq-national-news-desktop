@@ -1,0 +1,40 @@
+{
+  "name": "iraq-national-news-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"electronmon .\"",
+    "build": "vite build && tsc -p electron/tsconfig.json && node scripts/build-copy.cjs",
+    "start": "electron .",
+    "db:init": "node scripts/db-init.cjs",
+    "fetch": "tsx scripts/fetch.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.0",
+    "electron-store": "^9.0.0",
+    "electron-updater": "^6.3.9",
+    "fast-xml-parser": "^4.4.0",
+    "node-fetch": "^3.3.2",
+    "rss-parser": "^3.13.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "@types/react": "^18.3.7",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.0.1",
+    "electron": "^31.3.1",
+    "electronmon": "^2.0.3",
+    "postcss": "^8.4.47",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.14",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.8"
+  }
+}

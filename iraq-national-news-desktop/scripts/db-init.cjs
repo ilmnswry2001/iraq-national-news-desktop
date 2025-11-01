@@ -1,0 +1,11 @@
+
+const Database = require('better-sqlite3')
+const os = require('os')
+const path = require('path')
+const fs = require('fs')
+const userData = path.join(os.homedir(), '.iraq-news-dev')
+if (!fs.existsSync(userData)) fs.mkdirSync(userData, { recursive: true })
+const dbPath = path.join(userData, 'news.db')
+const db = new Database(dbPath)
+console.log('DB at', dbPath)
+db.close()
